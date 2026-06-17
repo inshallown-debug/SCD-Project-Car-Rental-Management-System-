@@ -2,21 +2,18 @@ package model;
 
 public class Customer {
 
-    private String customerId;
+    private String id;
     private String name;
     private String phone;
 
-    public Customer(String customerId,
-                    String name,
-                    String phone) {
-
-        this.customerId = customerId;
+    public Customer(String id, String name, String phone) {
+        this.id = id;
         this.name = name;
         this.phone = phone;
     }
 
-    public String getCustomerId() {
-        return customerId;
+    public String getId() {
+        return id;
     }
 
     public String getName() {
@@ -25,5 +22,10 @@ public class Customer {
 
     public String getPhone() {
         return phone;
+    }
+
+    @Override
+    public String toString() {
+        return id + "," + name + "," + phone;
     }
 }

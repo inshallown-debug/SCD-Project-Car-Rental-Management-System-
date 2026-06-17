@@ -1,19 +1,27 @@
 package model;
 
-public class Car extends Vehicle {
+public class Car {
 
+    private String id;
+    private String brand;
     private String model;
     private double rentPerDay;
     private boolean available;
 
-    public Car(String vehicleId, String brand,
-               String model,double rentPerDay) {
-
-        super(vehicleId, brand);
-
+    public Car(String id, String brand, String model, double rentPerDay) {
+        this.id = id;
+        this.brand = brand;
         this.model = model;
         this.rentPerDay = rentPerDay;
         this.available = true;
+    }
+
+    public String getId() {
+        return id;
+    }
+
+    public String getBrand() {
+        return brand;
     }
 
     public String getModel() {
@@ -33,11 +41,7 @@ public class Car extends Vehicle {
     }
 
     @Override
-    public void displayInfo() {
-
-        System.out.println(
-                vehicleId + " "
-                + brand + " "
-                + model);
+    public String toString() {
+        return id + "," + brand + "," + model + "," + rentPerDay + "," + available;
     }
 }

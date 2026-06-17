@@ -1,78 +1,46 @@
 package gui;
 
 import javax.swing.*;
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
 
 public class DashboardFrame extends JFrame {
 
-    public DashboardFrame() {
+    /**
+	 * 
+	 */
+	private static final long serialVersionUID = 1L;
+
+	public DashboardFrame() {
 
         setTitle("Dashboard");
-        setSize(500, 400);
-        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        setLocationRelativeTo(null);
+        setSize(400, 300);
         setLayout(null);
+        setLocationRelativeTo(null);
+        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 
-        JLabel title = new JLabel("Car Rental Management System");
-        title.setBounds(130, 20, 250, 30);
-        add(title);
+        JButton carBtn = new JButton("Manage Cars");
+        carBtn.setBounds(100, 40, 180, 30);
+        add(carBtn);
 
-        JButton carButton = new JButton("Manage Cars");
-        carButton.setBounds(150, 80, 180, 40);
-        add(carButton);
+        JButton custBtn = new JButton("Manage Customers");
+        custBtn.setBounds(100, 90, 180, 30);
+        add(custBtn);
 
-        JButton customerButton = new JButton("Manage Customers");
-        customerButton.setBounds(150, 140, 180, 40);
-        add(customerButton);
+        JButton rentBtn = new JButton("Rental System");
+        rentBtn.setBounds(100, 140, 180, 30);
+        add(rentBtn);
 
-        JButton rentalButton = new JButton("Rental Management");
-        rentalButton.setBounds(150, 200, 180, 40);
-        add(rentalButton);
+        JButton logoutBtn = new JButton("Logout");
+        logoutBtn.setBounds(100, 190, 180, 30);
+        add(logoutBtn);
 
-        JButton logoutButton = new JButton("Logout");
-        logoutButton.setBounds(150, 260, 180, 40);
-        add(logoutButton);
+        // ✔ FIXED NAVIGATION
+        carBtn.addActionListener(e -> new CarFrame());
+        custBtn.addActionListener(e -> new CustomerFrame());
+        rentBtn.addActionListener(e -> new RentalFrame());
 
-        carButton.addActionListener(new ActionListener() {
-
-            @Override
-            public void actionPerformed(ActionEvent e) {
-
-                JOptionPane.showMessageDialog(null,
-                        "Car Management Module Coming Soon");
-            }
-        });
-
-        customerButton.addActionListener(new ActionListener() {
-
-            @Override
-            public void actionPerformed(ActionEvent e) {
-
-                JOptionPane.showMessageDialog(null,
-                        "Customer Management Module Coming Soon");
-            }
-        });
-
-        rentalButton.addActionListener(new ActionListener() {
-
-            @Override
-            public void actionPerformed(ActionEvent e) {
-
-                JOptionPane.showMessageDialog(null,
-                        "Rental Management Module Coming Soon");
-            }
-        });
-
-        logoutButton.addActionListener(new ActionListener() {
-
-            @Override
-            public void actionPerformed(ActionEvent e) {
-
-                dispose();
-
-                new LoginFrame();
-            }
+        logoutBtn.addActionListener(e -> {
+            dispose();
+            new LoginFrame();
         });
 
         setVisible(true);

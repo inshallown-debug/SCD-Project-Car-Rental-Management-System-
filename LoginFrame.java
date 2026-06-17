@@ -1,73 +1,60 @@
 package gui;
 
-import javax.swing.*;
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
-
 import service.LoginManager;
+
+import javax.swing.*;
 
 public class LoginFrame extends JFrame {
 
-    private JTextField usernameField;
+    /**
+	 * 
+	 */
+	private static final long serialVersionUID = 1L;
+	private JTextField usernameField;
     private JPasswordField passwordField;
-    private JButton loginButton;
 
     public LoginFrame() {
 
-        setTitle("Car Rental System - Login");
-        setSize(400, 250);
-        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        setLocationRelativeTo(null);
+        setTitle("Login");
+        setSize(350, 200);
         setLayout(null);
+        setLocationRelativeTo(null);
+        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 
-        JLabel titleLabel = new JLabel("Admin Login");
-        titleLabel.setBounds(150, 20, 120, 30);
-        add(titleLabel);
-
-        JLabel userLabel = new JLabel("Username:");
-        userLabel.setBounds(50, 70, 100, 25);
-        add(userLabel);
+        JLabel uLabel = new JLabel("Username:");
+        uLabel.setBounds(30, 30, 100, 25);
+        add(uLabel);
 
         usernameField = new JTextField();
-        usernameField.setBounds(150, 70, 180, 25);
+        usernameField.setBounds(120, 30, 150, 25);
         add(usernameField);
 
-        JLabel passLabel = new JLabel("Password:");
-        passLabel.setBounds(50, 110, 100, 25);
-        add(passLabel);
+        JLabel pLabel = new JLabel("Password:");
+        pLabel.setBounds(30, 70, 100, 25);
+        add(pLabel);
 
         passwordField = new JPasswordField();
-        passwordField.setBounds(150, 110, 180, 25);
+        passwordField.setBounds(120, 70, 150, 25);
         add(passwordField);
 
-        loginButton = new JButton("Login");
-        loginButton.setBounds(150, 160, 100, 30);
-        add(loginButton);
+        JButton loginBtn = new JButton("Login");
+        loginBtn.setBounds(120, 110, 100, 30);
+        add(loginBtn);
 
-        loginButton.addActionListener(new ActionListener() {
+        loginBtn.addActionListener(e -> {
 
-            @Override
-            public void actionPerformed(ActionEvent e) {
+            LoginManager lm = new LoginManager();
 
-                String username = usernameField.getText();
-                String password = new String(passwordField.getPassword());
+            if (lm.login(usernameField.getText(),
+                    new String(passwordField.getPassword()))) {
 
-                LoginManager loginManager = new LoginManager();
+                JOptionPane.showMessageDialog(null, "Login Success");
 
-                if (loginManager.login(username, password)) {
+                dispose();
+                new DashboardFrame();
 
-                    JOptionPane.showMessageDialog(null,
-                            "Login Successful");
-
-                    dispose();
-
-                    new DashboardFrame();
-
-                } else {
-
-                    JOptionPane.showMessageDialog(null,
-                            "Invalid Username or Password");
-                }
+            } else {
+                JOptionPane.showMessageDialog(null, "Invalid Login");
             }
         });
 
